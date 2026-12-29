@@ -44,7 +44,7 @@ Los reseller (287 sellers) venden más en conjunto que los manufacturer (90): me
 ## Dashboard
 
 [Ver dashboard interactivo en Tableau Public](https://public.tableau.com/app/profile/m.nica.garc.a.higuera/viz/OlistSellerInsights/OilistSellerInsights?publish=yes)
-![Dashboard de análisis de captación de vendedores](dashboard-olist.png)
+
 ## Limitaciones
 
 - Solo 380 de los 3.095 sellers tienen deal cerrado (los datos de marketing y segmento solo están para esos).
