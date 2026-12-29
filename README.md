@@ -18,13 +18,25 @@ Responder 4 preguntas de negocio sobre los sellers de Olist:
 - **Periodo**: 2016-2018
 - **Filas**: 99.441 pedidos, 112.650 ítems, 3.095 sellers, 842 deals cerrados, 8.000 leads
 
+## Estructura del repo
+
+```
+├── data/
+│   └── sellers_con_deal.csv       # tabla base del dashboard (380 sellers)
+├── notebooks/
+│   └── notebook-olist.ipynb       # análisis completo
+├── plantillas/
+│   ├── proceso_eda.md             # proceso de EDA reutilizable
+│   └── snippets.md                # chuleta de sintaxis pandas
+└── README.md
+```
 
 ## Metodología
 
-1. Carga y validación de relaciones entre tablas.
+1. Carga y validación de relaciones entre tablas (`issubset`, `indicator`, cardinalidad).
 2. Calidad de datos (nulos, duplicados, tipos, valores imposibles, outliers).
-3. Limpieza (fechas a datetime, columnas casi vacías descartadas, `origin` imputado).
-4. Merges: `sellers` + `closed_deals` + `marketing_qualified_leads`.
+3. Limpieza (8 fechas a datetime, 4 columnas casi vacías descartadas, `origin` imputado como "unknown").
+4. Merges: `sellers` + `closed_deals` + `marketing_qualified_leads` → `sellers_full`; filtrado a los 380 sellers con deal → `sellers_con_deal`; merge con `order_items` para ventas totales → `sellers_con_ventas`.
 5. Análisis de las 4 preguntas de negocio.
 
 ## Hallazgos
@@ -43,16 +55,16 @@ Los reseller (287 sellers) venden más en conjunto que los manufacturer (90): me
 
 ## Dashboard
 
-[Ver dashboard interactivo en Tableau Public](https://public.tableau.com/app/profile/m.nica.garc.a.higuera/viz/OlistSellerInsights/OilistSellerInsights?publish=yes)
+[Ver dashboard interactivo en Tableau Public](https://public.tableau.com/app/profile/monica.garcia.higuera/viz/OlistSellerInsights/OlistSellerInsights)
 
 ## Limitaciones
 
 - Solo 380 de los 3.095 sellers tienen deal cerrado (los datos de marketing y segmento solo están para esos).
-- 462 deals cerrados tienen un seller_id que no está en `sellers` (probablemente sellers que no se activaron).
+- 462 deals cerrados tienen un `seller_id` que no está en `sellers` (probablemente sellers que no se activaron).
 - La distribución de ventas está muy sesgada; la media no es representativa.
 - Los datos de `declared_monthly_revenue` son declarados por los propios sellers y la mayoría declara 0.
 
 
 ## Herramientas
 
-Python (pandas), Jupyter Notebook, Tableau.
+Python (pandas), Jupyter Notebook, Tableau Public.
