@@ -43,7 +43,8 @@ Los reseller (287 sellers) venden más en conjunto que los manufacturer (90): me
 
 ## Dashboard
 
-[Enlace al dashboard en Tableau](URL)
+[Enlace al dashboard en Tableau]([URL](https://public.tableau.com/app/profile/m.nica.garc.a.higuera/viz/OlistSellerInsights/OilistSellerInsights?publish=yes))
+![Dashboard de análisis de captación de vendedores en Olist](images/Oilist_Seller_Insights.png)
 
 ## Limitaciones
 
@@ -52,12 +53,6 @@ Los reseller (287 sellers) venden más en conjunto que los manufacturer (90): me
 - La distribución de ventas está muy sesgada; la media no es representativa.
 - Los datos de `declared_monthly_revenue` son declarados por los propios sellers y la mayoría declara 0.
 
-## Próximos pasos
-
-- Analizar la evolución temporal de sellers y ventas.
-- Cruzar con `orders` para analizar tiempos de entrega por estado.
-- Investigar los 462 deals huérfanos (¿son sellers que nunca se activaron?).
-- Añadir un modelo predictivo (¿qué sellers van a vender más?).
 
 ## Herramientas
 
